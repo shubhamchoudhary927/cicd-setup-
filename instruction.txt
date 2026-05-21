@@ -1,0 +1,52 @@
+apt update && apt upgrade -y
+
+sudo apt install openjdk-17-jdk -y
+
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+
+
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+
+
+
+
+ apt install jenkins -y
+
+
+systemctl enable jenkins
+
+systemctl start jenkins
+
+http://SERVER-IP:8080
+
+cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+sudo apt install docker.io -y
+
+sudo usermod -aG docker jenkins
+sudo systemctl restart jenkins
+
+
+
+// here are our application folder structure on code editor
+
+
+project/
+ ├── app.py
+ ├── Dockerfile
+ └── Jenkinsfileproject/
+
+
+
+
+then developer will push the code on repo webhook will triger and notify to jenkins and jenkins will pull the code and start the build test and deploy
+
+
+
